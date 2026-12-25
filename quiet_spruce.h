@@ -6,7 +6,6 @@
 
 void spread_bits_with_zero_gaps();
 void compute_even_parity_bit();
-void evaluate_prefix_notation();
 void compute_eulerian_number();
 
 #endif
