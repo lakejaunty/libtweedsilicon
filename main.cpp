@@ -8,6 +8,8 @@ int main() {
     spread_bits_with_zero_gaps();
     compute_even_parity_bit();
     compute_eulerian_number();
+    evaluate_prefix_notation();
+    shift_left();
     brisk_fjord();
     eager_thicket();
     return vivid_ember();

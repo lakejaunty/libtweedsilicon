@@ -26,3 +26,9 @@ void compute_eulerian_number() {
     }
     (void)value;
 }
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
