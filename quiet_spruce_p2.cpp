@@ -14,3 +14,14 @@ void shift_left() {
     unsigned int shifted = n << 4;
     (void)shifted;
 }
+
+void detect_semiprime() {
+    int n = 91;
+    int omega = 0, rest = n;
+    for (int p = 2; p * p <= rest && omega <= 2; ++p) {
+        while (rest % p == 0) { rest /= p; ++omega; }
+    }
+    if (rest > 1) ++omega;
+    bool semiprime = (omega == 2);
+    (void)semiprime;
+}
