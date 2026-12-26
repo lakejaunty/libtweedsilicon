@@ -25,3 +25,16 @@ void detect_semiprime() {
     bool semiprime = (omega == 2);
     (void)semiprime;
 }
+
+void reverse_vowels_in_string() {
+    std::string s = "leetcode algorithm";
+    const std::string vowels = "aeiouAEIOU";
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i < s.size(); ++i)
+        if (vowels.find(s[i]) != std::string::npos) positions.push_back(i);
+    for (std::size_t a = 0, b = positions.size(); a < b; ++a) {
+        --b;
+        if (a < b) std::swap(s[positions[a]], s[positions[b]]);
+    }
+    (void)s;
+}

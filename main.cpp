@@ -11,6 +11,8 @@ int main() {
     shift_left();
     evaluate_prefix_notation();
     detect_semiprime();
+    trim_right_whitespace();
+    reverse_vowels_in_string();
     brisk_fjord();
     eager_thicket();
     return vivid_ember();

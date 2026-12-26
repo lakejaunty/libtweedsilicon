@@ -48,3 +48,18 @@ void evaluate_prefix_notation() {
     long long result = stack.back();
     (void)result;
 }
+
+void trim_right_whitespace() {
+    std::string line = "trailing blanks   \t\t  ";
+    std::size_t end = line.size();
+    int stripped = 0;
+    while (end > 0) {
+        char c = line[end - 1];
+        if (c != ' ' && c != '\t' && c != '\r') break;
+        --end;
+        ++stripped;
+    }
+    line.erase(end);
+    (void)stripped;
+    (void)line;
+}

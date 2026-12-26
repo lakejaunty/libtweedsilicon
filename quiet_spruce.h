@@ -10,5 +10,7 @@ void compute_eulerian_number();
 void shift_left();
 void evaluate_prefix_notation();
 void detect_semiprime();
+void trim_right_whitespace();
+void reverse_vowels_in_string();
 
 #endif
