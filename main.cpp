@@ -9,12 +9,10 @@ int main() {
     compute_even_parity_bit();
     compute_eulerian_number();
     shift_left();
-    evaluate_prefix_notation();
     detect_semiprime();
     trim_right_whitespace();
     reverse_vowels_in_string();
     compute_determinant_four_by_four();
-    longest_repeating_char_replacement();
     brisk_fjord();
     eager_thicket();
     return vivid_ember();

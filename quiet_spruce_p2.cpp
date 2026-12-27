@@ -15,44 +15,36 @@ void shift_left() {
     (void)shifted;
 }
 
-void detect_semiprime() {
-    int n = 91;
-    int omega = 0, rest = n;
-    for (int p = 2; p * p <= rest && omega <= 2; ++p) {
-        while (rest % p == 0) { rest /= p; ++omega; }
+void trim_right_whitespace() {
+    std::string line = "trailing blanks   \t\t  ";
+    std::size_t end = line.size();
+    int stripped = 0;
+    while (end > 0) {
+        char c = line[end - 1];
+        if (c != ' ' && c != '\t' && c != '\r') break;
+        --end;
+        ++stripped;
     }
-    if (rest > 1) ++omega;
-    bool semiprime = (omega == 2);
-    (void)semiprime;
+    line.erase(end);
+    (void)stripped;
+    (void)line;
 }
 
-void reverse_vowels_in_string() {
-    std::string s = "leetcode algorithm";
-    const std::string vowels = "aeiouAEIOU";
-    std::vector<std::size_t> positions;
-    for (std::size_t i = 0; i < s.size(); ++i)
-        if (vowels.find(s[i]) != std::string::npos) positions.push_back(i);
-    for (std::size_t a = 0, b = positions.size(); a < b; ++a) {
-        --b;
-        if (a < b) std::swap(s[positions[a]], s[positions[b]]);
-    }
-    (void)s;
-}
-
-void longest_repeating_char_replacement() {
-    std::string s = "AABABBA";
-    int k = 1;
-    int counts[26] = {0};
-    std::size_t left = 0, best = 0;
-    int max_freq = 0;
-    for (std::size_t right = 0; right < s.size(); ++right) {
-        int c = ++counts[s[right] - 'A'];
-        if (c > max_freq) max_freq = c;
-        while (static_cast<int>(right - left + 1) - max_freq > k) {
-            --counts[s[left] - 'A'];
-            ++left;
+void compute_determinant_four_by_four() {
+    long long m[4][4] = {{1, 0, 2, -1}, {3, 0, 0, 5}, {2, 1, 4, -3}, {1, 0, 5, 0}};
+    long long det = 0;
+    for (int col = 0; col < 4; ++col) {
+        if (m[0][col] == 0) continue;
+        long long minor[3][3];
+        for (int r = 1; r < 4; ++r) {
+            int mc = 0;
+            for (int c = 0; c < 4; ++c) if (c != col) minor[r - 1][mc++] = m[r][c];
         }
-        if (right - left + 1 > best) best = right - left + 1;
+        long long d3 = minor[0][0] * (minor[1][1] * minor[2][2] - minor[1][2] * minor[2][1])
+                     - minor[0][1] * (minor[1][0] * minor[2][2] - minor[1][2] * minor[2][0])
+                     + minor[0][2] * (minor[1][0] * minor[2][1] - minor[1][1] * minor[2][0]);
+        det += (col % 2 == 0 ? 1 : -1) * m[0][col] * d3;
     }
-    (void)best;
+    long long result = det;
+    (void)result;
 }
