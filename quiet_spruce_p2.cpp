@@ -38,3 +38,21 @@ void reverse_vowels_in_string() {
     }
     (void)s;
 }
+
+void longest_repeating_char_replacement() {
+    std::string s = "AABABBA";
+    int k = 1;
+    int counts[26] = {0};
+    std::size_t left = 0, best = 0;
+    int max_freq = 0;
+    for (std::size_t right = 0; right < s.size(); ++right) {
+        int c = ++counts[s[right] - 'A'];
+        if (c > max_freq) max_freq = c;
+        while (static_cast<int>(right - left + 1) - max_freq > k) {
+            --counts[s[left] - 'A'];
+            ++left;
+        }
+        if (right - left + 1 > best) best = right - left + 1;
+    }
+    (void)best;
+}

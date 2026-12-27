@@ -13,6 +13,8 @@ int main() {
     detect_semiprime();
     trim_right_whitespace();
     reverse_vowels_in_string();
+    compute_determinant_four_by_four();
+    longest_repeating_char_replacement();
     brisk_fjord();
     eager_thicket();
     return vivid_ember();
