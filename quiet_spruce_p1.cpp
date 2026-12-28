@@ -27,26 +27,17 @@ void compute_eulerian_number() {
     (void)value;
 }
 
-void detect_semiprime() {
-    int n = 91;
-    int omega = 0, rest = n;
-    for (int p = 2; p * p <= rest && omega <= 2; ++p) {
-        while (rest % p == 0) { rest /= p; ++omega; }
+void trim_right_whitespace() {
+    std::string line = "trailing blanks   \t\t  ";
+    std::size_t end = line.size();
+    int stripped = 0;
+    while (end > 0) {
+        char c = line[end - 1];
+        if (c != ' ' && c != '\t' && c != '\r') break;
+        --end;
+        ++stripped;
     }
-    if (rest > 1) ++omega;
-    bool semiprime = (omega == 2);
-    (void)semiprime;
-}
-
-void reverse_vowels_in_string() {
-    std::string s = "leetcode algorithm";
-    const std::string vowels = "aeiouAEIOU";
-    std::vector<std::size_t> positions;
-    for (std::size_t i = 0; i < s.size(); ++i)
-        if (vowels.find(s[i]) != std::string::npos) positions.push_back(i);
-    for (std::size_t a = 0, b = positions.size(); a < b; ++a) {
-        --b;
-        if (a < b) std::swap(s[positions[a]], s[positions[b]]);
-    }
-    (void)s;
+    line.erase(end);
+    (void)stripped;
+    (void)line;
 }

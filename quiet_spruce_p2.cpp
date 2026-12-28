@@ -9,25 +9,15 @@ void compute_even_parity_bit() {
     (void)result;
 }
 
-void shift_left() {
-    unsigned int n = 7u;
-    unsigned int shifted = n << 4;
-    (void)shifted;
-}
-
-void trim_right_whitespace() {
-    std::string line = "trailing blanks   \t\t  ";
-    std::size_t end = line.size();
-    int stripped = 0;
-    while (end > 0) {
-        char c = line[end - 1];
-        if (c != ' ' && c != '\t' && c != '\r') break;
-        --end;
-        ++stripped;
+void detect_semiprime() {
+    int n = 91;
+    int omega = 0, rest = n;
+    for (int p = 2; p * p <= rest && omega <= 2; ++p) {
+        while (rest % p == 0) { rest /= p; ++omega; }
     }
-    line.erase(end);
-    (void)stripped;
-    (void)line;
+    if (rest > 1) ++omega;
+    bool semiprime = (omega == 2);
+    (void)semiprime;
 }
 
 void compute_determinant_four_by_four() {
