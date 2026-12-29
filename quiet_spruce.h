@@ -7,8 +7,6 @@
 void spread_bits_with_zero_gaps();
 void compute_even_parity_bit();
 void compute_eulerian_number();
-void detect_semiprime();
 void trim_right_whitespace();
-void compute_determinant_four_by_four();
 
 #endif
