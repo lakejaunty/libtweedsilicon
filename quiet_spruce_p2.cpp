@@ -23,3 +23,9 @@ void trim_right_whitespace() {
     (void)stripped;
     (void)line;
 }
+
+void shift_left() {
+    unsigned int n = 7u;
+    unsigned int shifted = n << 4;
+    (void)shifted;
+}
