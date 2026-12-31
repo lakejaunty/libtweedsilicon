@@ -9,6 +9,8 @@ int main() {
     compute_even_parity_bit();
     compute_eulerian_number();
     trim_right_whitespace();
+    evaluate_prefix_notation();
+    shift_left();
     brisk_fjord();
     eager_thicket();
     return vivid_ember();
